@@ -1,0 +1,61 @@
+schemaVersion: 1
+
+product:
+  name: Install Test_Plugin
+  productName: Test_Plugin
+  publisher: Test Company
+  vendorFolder: Test Company
+  version: 1.0.0
+  identifier: com.test-company.test-plugin
+  url: https://test_company.com
+
+output:
+  directory: dist
+  baseName: "{productName}_Installer-{version}"
+
+license:
+  file: ../test-assets/Test_Plugin_EULA.rtf
+
+components:
+  - id: vst3
+    name: VST3
+    description: "64-bit VST3 Plugins (.vst3)"
+    source: "../test-assets/{productName}.vst3"
+    targets:
+      packages:
+        destination: "/Library/Audio/Plug-Ins/VST3"
+      inno:
+        destination: "{commoncf64}\\VST3"
+
+  - id: component
+    name: Component
+    description: "AU Plugin"
+    source: "../test-assets/{productName}.component"
+    targets:
+      packages:
+        destination: "/Library/Audio/Plug-Ins/Components"
+
+  - id: aax
+    name: AAX
+    description: "AAX Plugins (Pro Tools)"
+    source: "../test-assets/{productName}.aaxplugin"
+    targets:
+      packages:
+        destination: "/Library/Application Support/Avid/Audio/Plug-Ins"
+      inno:
+        destination: "{commoncf64}\\Avid\\Audio\\Plug-Ins"
+
+  - id: resources
+    name: Resources
+    description: "Resources"
+    source: "../test-assets/BundledResources"
+    contentsOnly: true
+    targets:
+      packages:
+        destination: "/Library/Audio/Presets/{vendorFolder}/{productName}"
+      inno:
+        destination: "{userappdata}\\{vendorFolder}\\{productName}"
+        flags:
+          - recursesubdirs
+          - createallsubdirs
+          - comparetimestamp

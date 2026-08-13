@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packager"
+version = "0.1.0"
+description = "Generate Inno Setup and Packages.app installer projects from a shared YAML config."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pyyaml",
+]
+
+[project.scripts]
+packager = "packager.cli:main"
+
+[tool.setuptools]
+packages = ["packager"]
